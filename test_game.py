@@ -67,6 +67,11 @@ with sync_playwright() as p:
     time.sleep(0.3)
     page.screenshot(path='f:/Shorouk/game/previews/v2_screens/07_laugh_gift_next.png')
 
+    # Test final card text
+    page.evaluate("final();")
+    time.sleep(0.4)
+    page.screenshot(path='f:/Shorouk/game/previews/v2_screens/08_final_card.png')
+
     tap_text = page.locator('#tap-count').text_content()
     print('Tap counter text:', tap_text)
 
