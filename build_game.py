@@ -9,18 +9,25 @@ html_template = '''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>لايف شروق 🌅</title>
-<meta name="description" content="لعبة تفاعلية ثلاثية الأبعاد - عيش أجواء لايف الصبح والتفاعل مع شروق!">
+<title>لايف شروق الحياة 🌅</title>
+<meta name="description" content="لعبة معمولة مخصوص ليكي… تفكّرك بالأيام الحلوة وبأول مرة شوفتك فيها يا شروق الحياة، بكل تفاصيلها وضحكتك اللي تنوّر الدنيا 🌅🤍">
 <meta name="theme-color" content="#5b3b8c">
-<meta property="og:title" content="لايف شروق 🌅">
-<meta property="og:description" content="لعبة تفاعلية ثلاثية الأبعاد - عيش أجواء لايف الصبح والتفاعل مع شروق!">
+<meta property="og:site_name" content="لايف شروق الحياة">
+<meta property="og:title" content="لايف شروق الحياة 🌅✨">
+<meta property="og:description" content="لعبة معمولة مخصوص ليكي… تفكّرك بالأيام الحلوة وبأول مرة شوفتك فيها يا شروق الحياة، بكل تفاصيلها وضحكتك اللي تنوّر الدنيا 🌅🤍">
 <meta property="og:type" content="website">
-<meta property="og:image" content="assets/og-cover.jpg">
+<meta property="og:url" content="https://shehabelbesher.github.io/Shorouk/">
+<meta property="og:image" content="https://shehabelbesher.github.io/Shorouk/assets/og-cover.jpg">
+<meta property="og:image:secure_url" content="https://shehabelbesher.github.io/Shorouk/assets/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="لايف شروق 🌅">
-<meta name="twitter:description" content="لعبة تفاعلية ثلاثية الأبعاد - عيش أجواء لايف الصبح والتفاعل مع شروق!">
-<meta name="twitter:image" content="assets/og-cover.jpg">
+<meta name="twitter:title" content="لايف شروق الحياة 🌅✨">
+<meta name="twitter:description" content="لعبة معمولة مخصوص ليكي… تفكّرك بالأيام الحلوة وبأول مرة شوفتك فيها يا شروق الحياة 🌅🤍">
+<meta name="twitter:image" content="https://shehabelbesher.github.io/Shorouk/assets/og-cover.jpg">
 <link rel="icon" type="image/png" href="assets/smile.png">
+<link rel="apple-touch-icon" href="assets/smile.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -294,34 +301,40 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;cursor:pointer}
 /* ===== Start Screen ===== */
 #start{
   position:fixed;inset:0;z-index:12;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:safe center;
+  gap:clamp(6px,1.5vh,14px);
   background:radial-gradient(circle at 50% 78%,#ffeaa0 0,#ff9c7a 30%,#d94e85 62%,#3b1c63 100%);
-  color:#fff;text-align:center;padding:24px;overflow:hidden;
+  color:#fff;text-align:center;padding:clamp(10px,2.2vh,24px) 18px;
+  overflow-x:hidden;overflow-y:auto;
 }
 .start-avatar{
-  width:110px;height:110px;border-radius:50%;
-  border:4px solid #ffffffbb;
+  width:clamp(66px,13vh,108px);height:clamp(66px,13vh,108px);border-radius:50%;
+  border:3.5px solid #ffffffbb;
   box-shadow:0 12px 30px #00000055;
-  object-fit:cover;background:#1a1024;
+  object-fit:cover;background:#1a1024;flex-shrink:0;
 }
 #start h1{
-  font-size:clamp(44px,12vw,76px);font-weight:900;line-height:1.1;
+  font-size:clamp(34px,7.5vh,68px);font-weight:900;line-height:1.1;
   background:linear-gradient(#fff,#ffe8b8);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 4px 0 #7a1c5d88) drop-shadow(0 12px 28px #0006);
 }
-#start .sub{font-size:17px;font-weight:700;max-width:370px;line-height:1.8;opacity:.96}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:430px}
+#start .sub{
+  font-size:clamp(13px,2.2vh,16.5px);font-weight:700;
+  max-width:410px;line-height:1.65;opacity:.96;
+}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:450px}
 .chips span{
   background:#ffffff2b;border:1.5px solid #ffffff66;backdrop-filter:blur(8px);
-  padding:7px 14px;border-radius:99px;font-weight:800;font-size:13.5px;
+  padding:clamp(4px,.9vh,7px) clamp(10px,2vw,14px);border-radius:99px;
+  font-weight:800;font-size:clamp(11px,1.8vh,13.5px);
   box-shadow:0 4px 12px #0002;
 }
 #start button{
-  font:inherit;font-weight:900;font-size:21px;border:0;border-radius:99px;
-  padding:14px 46px;margin-top:6px;background:#fff;color:#c21d60;cursor:pointer;
-  box-shadow:0 8px 0 #94174c,0 16px 32px #0005;
+  font:inherit;font-weight:900;font-size:clamp(16px,2.8vh,20px);border:0;border-radius:99px;
+  padding:clamp(9px,1.7vh,13px) clamp(30px,6vw,46px);margin-top:4px;
+  background:#fff;color:#c21d60;cursor:pointer;flex-shrink:0;
+  box-shadow:0 6px 0 #94174c,0 14px 28px #0005;
   animation:pulse 1.8s ease-in-out infinite;
 }
 #start button:active{transform:translateY(5px);box-shadow:0 3px 0 #94174c}
@@ -983,7 +996,7 @@ function resize(){
   const w=innerWidth,h=innerHeight;
   R.setSize(w,h);
   cam.aspect=w/h;
-  cam.position.z=w/h<.75?7.2:5.6;
+  cam.position.z=h<580?6.3:(w/h<.75?7.2:5.6);
   cam.updateProjectionMatrix();
 }
 addEventListener('resize',resize);

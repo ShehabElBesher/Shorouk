@@ -6,6 +6,19 @@ os.makedirs('f:/Shorouk/game/previews/v2_screens', exist_ok=True)
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
+    # 1. Verify short responsive viewport from user screenshot (571x494)
+    p_short = browser.new_page(viewport={'width': 571, 'height': 494})
+    p_short.goto('file:///f:/Shorouk/game/index.html')
+    time.sleep(0.9)
+    p_short.screenshot(path='f:/Shorouk/game/previews/v2_screens/00_short_571x494.png')
+    p_short.evaluate("document.querySelector('#go').click()")
+    time.sleep(0.5)
+    p_short.evaluate("document.querySelector('#nar').click()")
+    time.sleep(0.3)
+    p_short.screenshot(path='f:/Shorouk/game/previews/v2_screens/00b_short_3d.png')
+    p_short.close()
+
+    # 2. Verify standard portrait viewport (420x840)
     page = browser.new_page(viewport={'width': 420, 'height': 840})
 
     logs = []
