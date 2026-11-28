@@ -2,45 +2,78 @@ from playwright.sync_api import sync_playwright
 import time
 import os
 
-os.makedirs('f:/Shorouk/game/previews/game_screens', exist_ok=True)
+os.makedirs('f:/Shorouk/game/previews/v2_screens', exist_ok=True)
 
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
-    page = browser.new_page(viewport={'width': 420, 'height': 800})
-    
+    page = browser.new_page(viewport={'width': 420, 'height': 840})
+
     logs = []
     page.on('console', lambda msg: logs.append(f'[{msg.type}] {msg.text}'))
     page.on('pageerror', lambda err: logs.append(f'[ERROR] {err}'))
-    
+
     file_url = 'file:///f:/Shorouk/game/index.html'
     page.goto(file_url)
     time.sleep(1.0)
-    page.screenshot(path='f:/Shorouk/game/previews/game_screens/01_start.png')
-    
-    # Click start button directly via JS
+    page.screenshot(path='f:/Shorouk/game/previews/v2_screens/01_start.png')
+
+    # Click start button
     page.evaluate("document.querySelector('#go').click()")
-    time.sleep(1.5)
-    page.screenshot(path='f:/Shorouk/game/previews/game_screens/02_neutral.png')
-    
-    # Switch to smile
-    page.evaluate("setMood('smile', 10000)")
-    time.sleep(1.0)
-    page.screenshot(path='f:/Shorouk/game/previews/game_screens/03_smile.png')
-    
-    # Switch to angry
+    time.sleep(0.6)
+    page.screenshot(path='f:/Shorouk/game/previews/v2_screens/02_intro_typing.png')
+
+    # Click narration box to finish typing and show button
+    page.evaluate("document.querySelector('#nar').click()")
+    time.sleep(0.3)
+    page.screenshot(path='f:/Shorouk/game/previews/v2_screens/02b_intro_ready.png')
+
+    # Click Next button ("ابدأ التفاعل")
+    page.evaluate("document.querySelector('#next-btn').click()")
+    time.sleep(2.4)
+
+    # Simulate 10 TikTok Tap-Taps at multiple coordinates!
+    for x, y in [(90, 320), (320, 290), (140, 250), (290, 380), (100, 410), (310, 230), (85, 280), (330, 360), (120, 440), (305, 310)]:
+        page.mouse.click(x, y)
+        time.sleep(0.08)
+
+    time.sleep(0.25)
+    page.screenshot(path='f:/Shorouk/game/previews/v2_screens/03_taptap_smile.png')
+
+    # Click a floating comment if present
+    cm_count = page.locator('.cm').count()
+    print('Visible floating comments:', cm_count)
+    if cm_count > 0:
+        page.locator('.cm').first.click(force=True)
+        time.sleep(0.4)
+
+    # Test angry expression
     page.evaluate("setMood('angry', 10000)")
-    time.sleep(1.0)
-    page.screenshot(path='f:/Shorouk/game/previews/game_screens/04_angry.png')
-    
-    # Switch to laugh
-    page.evaluate("setMood('laugh', 10000)")
-    time.sleep(1.0)
-    page.screenshot(path='f:/Shorouk/game/previews/game_screens/05_laugh.png')
-    
+    time.sleep(0.5)
+    page.screenshot(path='f:/Shorouk/game/previews/v2_screens/04_angry.png')
+
+    # Test shy expression
+    page.evaluate("setMood('shy', 10000)")
+    time.sleep(0.5)
+    page.screenshot(path='f:/Shorouk/game/previews/v2_screens/05_shy.png')
+
+    # Test quiz stage & laugh + gift + manual next button!
+    page.evaluate("clearInterval(spawnId); questions(0);")
+    time.sleep(0.4)
+    page.screenshot(path='f:/Shorouk/game/previews/v2_screens/06_quiz.png')
+    # Answer question 0 correctly (option index 1)
+    page.locator('#box .opt').nth(1).click()
+    time.sleep(0.8)
+    page.evaluate("document.querySelector('#nar').click()")
+    time.sleep(0.3)
+    page.screenshot(path='f:/Shorouk/game/previews/v2_screens/07_laugh_gift_next.png')
+
+    tap_text = page.locator('#tap-count').text_content()
+    print('Tap counter text:', tap_text)
+
     browser.close()
-    
-    print('Playwright test completed successfully!')
-    print(f'Captured all 5 screenshots!')
-    print(f'Total console logs: {len(logs)}')
+
+    print('Playwright v2 verification completed!')
     for l in logs:
-        print('  ', l)
+        if '[ERROR]' in l:
+            print('ERROR FOUND:', l)
+    print(f'Total console messages: {len(logs)}')
