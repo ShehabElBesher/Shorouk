@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Local Test Previews & Logs
+previews/
+*.log
+
+# Scripts (optional if user only wants web files pushed)
+# process_faces.py
+# build_game.py
+# test_game.py
+# make_banner.py
