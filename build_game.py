@@ -376,7 +376,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;cursor:pointer}
 <div id="nar-wrap">
   <div id="nar">
     <div class="nar-head">
-      <span class="nar-speaker">✍️ شهاب (من اللايف)</span>
+      <span class="nar-speaker">✍️ شهاب (الراوي)</span>
       <span class="nar-hint" id="nar-hint">اضغط لتسريع الكتابة أو التكملة</span>
     </div>
     <div id="nar-text"></div>
@@ -410,7 +410,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:2;cursor:pointer}
 <script>
 /* ===== نصوص اللعبة والقصة ===== */
 const TXT={
- intro:"أنا شهاب. الساعة بدري، والشمس لسه بتطلع على الهدوء… وفجأة لقيت شروق فاتحة لايف. أول ما دخلت حسّيت إن الصبح كله نور بوجودها.",
+ intro:"أنا راجل مبرمج، وكنت سهران بالليل شغال وبرفع شغل على منصة لعميل لحد ما الصبح بدأ يطلع… وفجأة لقيت لايف مكتوب عليه «شروق»، ودخلت… وكان بجد أجمل شروق طلع على يومي.",
  startPlay:"التعليقات بدأت تظهر على الشاشة… اضغط على الكلام الحلو عشان تضحك، واعمل بلوك للمعاكسات، وكبّس على الشاشة في أي مكان عشان تبعتلها قلوب ❤️",
  sweet:[
    "ماشاء الله جميلة 🌸",
